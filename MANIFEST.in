@@ -1,0 +1,7 @@
+include README.md
+include LICENSE
+include CONTRIBUTING.md
+include requirements.txt
+recursive-include django_docling_rag *.py
+recursive-exclude django_docling_rag *.pyc
+recursive-exclude django_docling_rag __pycache__
