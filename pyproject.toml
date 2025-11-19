@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-docling-rag"
+version = "0.1.0"
+description = "Production-ready Django package for RAG applications with IBM Docling and PostgresML"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = ["django", "rag", "docling", "postgresml", "vector-search", "llm", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Framework :: Django",
+    "Framework :: Django :: 4.0",
+    "Framework :: Django :: 4.1",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "django>=4.0",
+    "djangorestframework>=3.14.0",
+    "psycopg2-binary>=2.9.0",
+    "docling>=1.0.0",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "pillow>=10.0.0",
+    "tiktoken>=0.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-django>=4.5.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "django-stubs>=4.2.0",
+    "djangorestframework-stubs>=3.14.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/django-docling-rag"
+Documentation = "https://github.com/yourusername/django-docling-rag#readme"
+Repository = "https://github.com/yourusername/django-docling-rag"
+"Bug Tracker" = "https://github.com/yourusername/django-docling-rag/issues"
+
+[tool.setuptools]
+packages = ["django_docling_rag"]
+
+[tool.setuptools.package-data]
+django_docling_rag = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+include = '\.pyi?$'
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+python_files = ["test_*.py"]
+addopts = "--cov=django_docling_rag --cov-report=term-missing"
